@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comfort Zone</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #a8d8ea 0%, #7fb3d5 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: #f0f8ff;
+            border-radius: 30px;
+            padding: 50px;
+            box-shadow: 0 10px 40px rgba(127, 179, 213, 0.3);
+            max-width: 550px;
+            width: 100%;
+            border: 3px solid #d6ebf5;
+        }
+
+        h1 {
+            color: #4a90b8;
+            margin-bottom: 10px;
+            text-align: center;
+            font-size: 36px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #7aa5c2;
+            font-size: 14px;
+            margin-bottom: 35px;
+            font-style: italic;
+        }
+
+        .menu-section {
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            color: #5a8aa8;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px 15px;
+            font-size: 16px;
+            border: 2px solid #c3dde8;
+            border-radius: 15px;
+            background: white;
+            cursor: pointer;
+            transition: border-color 0.3s;
+            color: #5a7a8f;
+        }
+
+        select:hover {
+            border-color: #76a9c8;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: #76a9c8;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #5b9bd5 0%, #4a90b8 100%);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(91, 155, 213, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .message-display {
+            margin-top: 30px;
+            padding: 30px;
+            background: linear-gradient(135deg, #e6f3f9 0%, #d9eef7 100%);
+            border-radius: 20px;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            border: 2px solid #c3dde8;
+        }
+
+        .message-text {
+            color: #5a7a8f;
+            font-size: 18px;
+            line-height: 1.6;
+            font-style: italic;
+        }
+
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            color: #4a90b8;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌸 COMFORT ZONE 🌸</h1>
+        <div class="subtitle">Your safe space for positive vibes</div>
+        
+        <div class="menu-section">
+            <label for="messageType">Choose a message type:</label>
+            <select id="messageType">
+                <option value="">-- Select an option --</option>
+                <option value="comfort">Comfort Notes</option>
+                <option value="motivating">Motivating</option>
+                <option value="positive">Positive Notes</option>
+            </select>
+        </div>
+
+        <button onclick="generateMessage()">Generate Random Message</button>
+
+        <div class="message-display" id="messageDisplay">
+            <p class="message-text" id="messageText">Select an option and click the button to see a message!</p>
+        </div>
+
+        <div class="footer">Comfort Zone by Carlo</div>
+    </div>
+
+    <script>
+        const comfortNotes = [
+            "It's okay to take a break. You're doing better than you think.",
+            "You are worthy of love and kindness, especially from yourself.",
+            "This feeling is temporary. Brighter days are ahead.",
+            "You don't have to be perfect. You just have to be you.",
+            "Take a deep breath. You're going to be okay.",
+            "It's okay to not be okay sometimes. Be gentle with yourself.",
+            "You've overcome challenges before, and you'll get through this too.",
+            "Your feelings are valid. Allow yourself to feel them.",
+            "Rest is not a reward; it's a necessity. Take care of yourself.",
+            "You are enough, exactly as you are right now.",
+            "Tomorrow is a fresh start, full of new possibilities.",
+            "It's okay to ask for help. You don't have to do this alone.",
+            "Small steps are still progress. Keep going at your own pace.",
+            "You deserve compassion, patience, and understanding.",
+            "This moment doesn't define your entire story."
+        ];
+
+        const motivatingMessages = [
+            "You are capable of amazing things. Keep pushing forward!",
+            "Every small step you take is progress. Keep going!",
+            "Believe in yourself. You have the power to achieve your dreams.",
+            "Your potential is limitless. Don't give up now!",
+            "Success is the sum of small efforts repeated day after day.",
+            "You are stronger than you think. Keep moving forward!",
+            "Great things never come from comfort zones. You've got this!",
+            "The only way to fail is to stop trying. Keep going!",
+            "Your hard work will pay off. Stay focused and determined!",
+            "You are one step closer to your goal than you were yesterday.",
+            "Challenges are opportunities in disguise. Embrace them!",
+            "Your dedication and effort will lead you to success.",
+            "Believe in the process. Your breakthrough is coming!",
+            "You have everything you need within you to succeed.",
+            "Keep your face toward the sunshine, and shadows will fall behind you."
+        ];
+
+        const positiveNotes = [
+            "Your smile can brighten someone's day. Share it freely!",
+            "You bring something special to this world that no one else can.",
+            "Today is full of possibilities and wonderful moments waiting for you.",
+            "You are loved, valued, and appreciated more than you know.",
+            "Your kindness creates ripples of positivity in the world.",
+            "Life is beautiful, and so are you!",
+            "You have so many reasons to be proud of yourself.",
+            "Every day with you in it is a gift to those around you.",
+            "Your presence makes a difference. Thank you for being here.",
+            "Good things are coming your way. Stay positive!",
+            "You radiate warmth and light wherever you go.",
+            "The world is better because you're in it.",
+            "Your unique perspective and talents are needed in this world.",
+            "Happiness looks good on you. Keep spreading joy!",
+            "You deserve all the wonderful things life has to offer."
+        ];
+
+        function generateMessage() {
+            const messageType = document.getElementById('messageType').value;
+            const messageText = document.getElementById('messageText');
+            
+            if (!messageType) {
+                messageText.textContent = "Please select a message type first!";
+                return;
+            }
+
+            let messages;
+            if (messageType === 'comfort') {
+                messages = comfortNotes;
+            } else if (messageType === 'motivating') {
+                messages = motivatingMessages;
+            } else if (messageType === 'positive') {
+                messages = positiveNotes;
+            }
+
+            const randomIndex = Math.floor(Math.random() * messages.length);
+            const randomMessage = messages[randomIndex];
+            
+            messageText.textContent = randomMessage;
+        }
+    </script>
+</body>
+</html>
